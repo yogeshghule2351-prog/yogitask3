@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dash-header">
+      <div class="header-copy">
+        <span class="eyebrow">Open-Meteo Live Forecast</span>
+        <h1>Weather Dashboard</h1>
+        <p class="subtitle">Search any city for live conditions and a 5-day outlook.</p>
+      </div>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" class="unit-btn is-active" data-unit="C" aria-pressed="true">°C</button>
+        <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="City search">
+      <form id="search-form" class="search-form" novalidate>
+        <label for="city-input" class="sr-only">City name</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="city-input"
+            name="city"
+            placeholder="Enter a city name (e.g., Pune, Mumbai, London)"
+            autocomplete="off"
+            maxlength="80"
+          >
+          <button type="submit" id="search-btn" class="btn-primary">Search</button>
+        </div>
+      </form>
+
+      <div class="quick-cities" id="quick-cities" aria-label="Suggested cities">
+        <span class="quick-label">Try:</span>
+        <button type="button" class="chip-btn" data-city="Pune">Pune</button>
+        <button type="button" class="chip-btn" data-city="Mumbai">Mumbai</button>
+        <button type="button" class="chip-btn" data-city="Bengaluru">Bengaluru</button>
+        <button type="button" class="chip-btn" data-city="New Delhi">New Delhi</button>
+        <button type="button" class="chip-btn" data-city="London">London</button>
+      </div>
+    </section>
+
+    <div id="status-area" class="status-area is-idle" role="status" aria-live="polite"></div>
+
+    <section id="current-weather" class="current-weather" aria-label="Current weather" hidden></section>
+
+    <section id="forecast-section" class="forecast-section" aria-labelledby="forecast-heading" hidden>
+      <div class="section-head">
+        <h2 id="forecast-heading">5-Day Forecast</h2>
+        <span id="forecast-tz" class="tz-label"></span>
+      </div>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
